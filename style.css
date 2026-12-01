@@ -1,0 +1,312 @@
+:root {
+  --langit-atas: #7cc3f2;
+  --langit-bawah: #e9f6ff;
+  --teks: #0d2236;
+  --kaca: rgba(255, 255, 255, 0.55);
+  --garis: rgba(13, 34, 54, 0.15);
+  --aksen: #f2a900;
+}
+
+body[data-tema="malam"] {
+  --langit-atas: #0b1530;
+  --langit-bawah: #26356b;
+  --teks: #eaf0ff;
+  --kaca: rgba(255, 255, 255, 0.08);
+  --garis: rgba(255, 255, 255, 0.2);
+  --aksen: #ffd86b;
+}
+
+body[data-tema="hujan"] {
+  --langit-atas: #4b5d70;
+  --langit-bawah: #9fb2c4;
+  --teks: #0f1b27;
+  --kaca: rgba(255, 255, 255, 0.35);
+  --garis: rgba(15, 27, 39, 0.2);
+  --aksen: #7fd0ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--teks);
+  background: linear-gradient(180deg, var(--langit-atas), var(--langit-bawah));
+  background-attachment: fixed;
+  transition: background 0.8s, color 0.8s;
+}
+
+.wadah {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.identitas {
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 3px solid var(--aksen);
+}
+
+.identitas__isi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+.identitas__nama {
+  font-weight: 600;
+}
+.judul {
+  margin-bottom: 1.25rem;
+  font-family: "Fraunces", serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.cari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cari input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.cari input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+button {
+  padding: 0.8rem 1.1rem;
+  font: 600 1rem "Outfit", sans-serif;
+  color: var(--langit-bawah);
+  background: var(--teks);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 1rem 0;
+}
+.utama {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem;
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+}
+
+.kota {
+  font-family: "Fraunces", serif;
+  font-size: 1.8rem;
+}
+
+.waktu {
+  margin: 0.25rem 0 1rem;
+  opacity: 0.75;
+}
+
+.suhu {
+  font-family: "Fraunces", serif;
+  font-size: clamp(4.5rem, 18vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.suhu sup {
+  font-size: 0.35em;
+  font-weight: 500;
+  vertical-align: top;
+}
+
+.kondisi {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.ikon {
+  font-size: clamp(5rem, 20vw, 8.5rem);
+  line-height: 1;
+  animation: melayang 5s ease-in-out infinite;
+}
+
+@keyframes melayang {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.detail > div {
+  padding: 1rem;
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+}
+
+.detail small {
+  display: block;
+  margin-bottom: 0.25rem;
+  opacity: 0.7;
+}
+
+.detail b {
+  font-size: 1.3rem;
+}
+
+.harian {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hari {
+  padding: 1rem 0.5rem;
+  text-align: center;
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+}
+
+.hari .e {
+  font-size: 2rem;
+}
+
+.hari .t {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.kaki {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+@media (max-width: 520px) {
+  .utama {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.chip,
+.kecil {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--teks);
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+}
+
+.kecil {
+  margin-top: 0.75rem;
+}
+
+.saran {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--kaca);
+  border-left: 4px solid var(--aksen);
+  border-radius: 12px;
+}
+
+.sub {
+  margin: 1.5rem 0 0.6rem;
+  font-family: "Fraunces", serif;
+  font-size: 1.3rem;
+}
+.perjam {
+  display: flex;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.jam {
+  flex: 0 0 76px;
+  padding: 0.8rem 0.4rem;
+  text-align: center;
+  background: var(--kaca);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+}
+
+.jam .e {
+  font-size: 1.6rem;
+}
+
+.jam .t,
+.hari .t {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.kaki .kecil {
+  display: block;
+  margin: 0.75rem auto 0;
+}

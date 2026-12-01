@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuaca Langsung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tema="siang">
+  <header class="identitas">
+    <div class="identitas__isi">
+      <span class="identitas__nama">ANDHIKA PUTRA ZATMIKO</span>
+      <span class="identitas__npm">50424130</span>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <h1 class="judul">Cuaca Langsung</h1>
+
+    <form id="formCari" class="cari" autocomplete="off">
+      <input id="inputKota" type="search" placeholder="Cari kota, mis. Bandung" aria-label="Cari kota">
+      <button type="submit">Cari</button>
+      <button type="button" id="btnLokasi">Lokasi saya</button>
+      <button type="button" id="btnUnit" title="Ganti satuan suhu">°C</button>
+    </form>
+
+    <div id="chips" class="chips" aria-label="Kota cepat"></div>
+    <p id="status" class="status" role="status">Memuat data cuaca…</p>
+
+    <section id="kartu" class="utama" hidden>
+      <div>
+        <h2 id="kota" class="kota"></h2>
+        <p id="waktu" class="waktu"></p>
+        <div class="suhu"><span id="suhu">--</span><sup id="satuan">°C</sup></div>
+        <p id="kondisi" class="kondisi"></p>
+        <button type="button" id="btnFav" class="kecil">☆ Simpan kota</button>
+      </div>
+      <div id="ikon" class="ikon" aria-hidden="true"></div>
+    </section>
+
+    <p id="saran" class="saran" hidden></p>
+
+    <section id="detail" class="detail" hidden>
+      <div><small>Terasa seperti</small><b id="terasa">--</b></div>
+      <div><small>Kelembapan</small><b id="lembap">--</b></div>
+      <div><small>Angin</small><b id="angin">--</b></div>
+      <div><small>Tekanan</small><b id="tekanan">--</b></div>
+      <div><small>Peluang hujan</small><b id="hujan">--</b></div>
+      <div><small>Tutupan awan</small><b id="awan">--</b></div>
+      <div><small>Indeks UV (maks)</small><b id="uv">--</b></div>
+      <div><small>Kualitas udara</small><b id="aqi">--</b></div>
+      <div><small>Matahari terbit</small><b id="terbit">--</b></div>
+      <div><small>Matahari terbenam</small><b id="terbenam">--</b></div>
+    </section>
+
+    <h3 class="sub" id="subJam" hidden>24 jam ke depan</h3>
+    <section id="perJam" class="perjam" hidden></section>
+
+    <h3 class="sub" id="subHari" hidden>Prakiraan 5 hari</h3>
+    <section id="harian" class="harian" hidden></section>
+
+    <footer class="kaki">
+      Data: Open-Meteo · terakhir diperbarui <span id="update">--</span> ·
+      pembaruan berikutnya <span id="hitung">60</span> dtk
+      <button type="button" id="btnRefresh" class="kecil">Perbarui sekarang</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
